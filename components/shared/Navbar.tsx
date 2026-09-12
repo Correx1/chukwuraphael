@@ -7,10 +7,9 @@ import { X } from "lucide-react";
 
 const links = [
   { label: "Home", href: "/" },
-    { label: "Portfolio",    href: "/work"     },
-  { label: "Services", href: "/services" },
-  { label: "About Me",   href: "/about"    },
-  { label: "Contact",    href: "/contact"  },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -64,12 +63,17 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Trigger — fixed to viewport */}
+      {/* Trigger — fixed to viewport/frame */}
       <button
         onClick={() => setOpen(true)}
-        aria-label="Open menu"
+        aria-label="Open navigation menu"
+        aria-expanded={open}
+        aria-controls="navigation-drawer"
         className="fixed z-900 w-11 h-11 flex items-center justify-center rounded bg-black/80 border border-(--gold)/25 backdrop-blur-md hover:border-(--gold)/70 transition-colors duration-300 cursor-pointer group"
-        style={{ top: "calc(var(--frame, 0px) + 1.75rem)", right: "calc(var(--frame, 0px) + 1.5rem)" }}
+        style={{
+          top: "calc(var(--frame, 0px) + 1.75rem)",
+          right: "calc(var(--frame, 0px) + 1.5rem)",
+        }}
       >
         <div className="flex flex-col gap-1.5 w-5 items-end">
           <span className="w-full h-[3px] bg-(--gold) rounded-full transition-all duration-300 group-hover:translate-x-[-2px]" />
@@ -81,6 +85,7 @@ export default function Navbar() {
       <div
         ref={overlayRef}
         onClick={() => setOpen(false)}
+        aria-hidden="true"
         className="fixed z-950 bg-black/50 backdrop-blur-sm cursor-pointer opacity-0 pointer-events-none"
         style={{
           top: "var(--frame, 0px)",
@@ -91,8 +96,12 @@ export default function Navbar() {
       />
 
       {/* Drawer — always in DOM, GSAP controls x */}
-      <div
+      <aside
         ref={drawerRef}
+        id="navigation-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Main Navigation Drawer"
         className="fixed z-1000 w-[min(340px,90vw)] bg-[#0a0a0af5] backdrop-blur-3xl border-l border-white/5 flex flex-col p-10 translate-x-[105%] invisible"
         style={{
           top: "var(--frame, 0px)",
@@ -103,16 +112,16 @@ export default function Navbar() {
         {/* Close */}
         <button
           onClick={() => setOpen(false)}
-          aria-label="Close menu"
+          aria-label="Close navigation menu"
           className="self-end w-9 h-9 flex items-center justify-center border border-white/10 rounded text-white/50 hover:border-(--gold) hover:text-(--gold) transition-colors duration-300 mb-6 md:mb-10 cursor-pointer"
         >
           <X size={16} />
         </button>
 
-        <p className="text-(--gold) text-[0.65rem] tracking-[0.2em] uppercase mb-4 md:mb-8">Menu</p>
+        <p className="text-(--gold) text-[0.65rem] tracking-[0.2em] uppercase mb-4 md:mb-8 font-bold">Navigation</p>
 
         {/* Links */}
-        <div ref={linksRef} className="flex flex-col gap-1">
+        <nav aria-label="Site Links" ref={linksRef} className="flex flex-col gap-1">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -123,7 +132,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-        </div>
+        </nav>
 
         {/* CTA */}
         <div className="mt-auto">
@@ -134,11 +143,11 @@ export default function Navbar() {
           >
             <span>Let&apos;s Talk</span>
           </Link>
-          <p className="mt-5 text-white/30 text-xs tracking-wider">
+          <p className="mt-5 text-white/40 text-xs tracking-wider">
             © {new Date().getFullYear()} Raphael
           </p>
         </div>
-      </div>
+      </aside>
     </>
   );
 }

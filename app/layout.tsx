@@ -19,14 +19,49 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Chukwuraphael — Frontend Developer & Creative Technologist",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://chukwuraphael.com"),
+  title: {
+    default: "Chukwuraphael — Full-Stack Developer | Business Systems",
+    template: "%s | Chukwuraphael",
+  },
   description:
-    "Portfolio of Chukwuraphael — Frontend Developer, Virtual Assistant, and Creative Technologist. Building fast, beautiful, and functional digital experiences.",
-  keywords: ["frontend developer", "portfolio", "web developer", "virtual assistant", "Nigeria"],
+    "Portfolio of Chukwuraphael — Full-Stack Developer building robust business systems: e-commerce platforms, CRM, ERP, custom web applications, and workflow automations.",
+  keywords: [
+    "full-stack developer",
+    "business systems",
+    "e-commerce",
+    "CRM",
+    "ERP",
+    "CMS",
+    "web developer",
+    "workflow automation",
+    "Nigeria",
+  ],
+  authors: [{ name: "Chukwuraphael", url: "https://github.com/Correx1" }],
+  creator: "Chukwuraphael",
   openGraph: {
-    title: "Chukwuraphael — Frontend Developer & Creative Technologist",
-    description: "Building fast, beautiful, and functional digital experiences.",
+    title: "Chukwuraphael — Full-Stack Developer | Business Systems",
+    description: "Building fast, reliable business systems: e-commerce, CRM, ERP, and custom web applications.",
     type: "website",
+    locale: "en_US",
+    images: [
+      {
+        url: "/dp1.png",
+        width: 1200,
+        height: 630,
+        alt: "Chukwuraphael — Full-Stack Developer & Business Systems Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Chukwuraphael — Full-Stack Developer | Business Systems",
+    description: "Building fast, reliable business systems: e-commerce, CRM, ERP, and custom web applications.",
+    images: ["/dp1.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
