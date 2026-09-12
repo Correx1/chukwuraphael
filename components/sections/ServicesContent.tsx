@@ -37,13 +37,13 @@ export default function ServicesContent() {
   ];
 
   return (
-    <main className="min-h-screen flex flex-col justify-between px-6 py-10 md:px-8 md:py-16 text-white relative">
+    <main className="min-h-screen flex flex-col justify-between text-white relative pb-0">
       {/* Background ambient grids */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-[0.03]">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-size-[40px_40px]" />
       </div>
 
-      <div className="max-w-5xl mx-auto w-full relative z-10 mt-6 mb-1">
+      <div className="max-w-5xl mx-auto w-full relative z-10 px-6 pt-10 md:px-8 md:pt-16 mb-1">
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="block w-6 h-px bg-(--gold)" />

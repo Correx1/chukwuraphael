@@ -13,14 +13,14 @@ import "swiper/css/pagination";
 
 export default function AboutContent() {
   return (
-    <main className="min-h-screen flex flex-col justify-between px-6 py-10 md:px-8 md:py-16 text-white relative">
+    <main className="min-h-screen flex flex-col justify-between text-white relative pb-0">
       {/* Background shapes (subtle ambient look) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
         <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full border border-(--gold) opacity-30 animate-pulse" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full border border-(--gold) opacity-20" />
       </div>
 
-      <div className="max-w-5xl mx-auto w-full relative z-10 mt-6 mb-12">
+      <div className="max-w-5xl mx-auto w-full relative z-10 px-6 pt-10 md:px-8 md:pt-16 mb-12">
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="block w-6 h-px bg-(--gold)" />

@@ -231,14 +231,14 @@ export default function WorkContent() {
   ];
 
   return (
-    <main className="min-h-screen flex flex-col justify-between px-2 py-8 md:px-3 md:py-12 text-white relative">
+    <main className="min-h-screen flex flex-col justify-between text-white relative pb-0">
       {/* Background ambient light flare */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
         <div className="absolute -top-40 -left-40 w-96 h-96 bg-(--gold)/10 rounded-full blur-[100px]" />
         <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-(--gold)/5 rounded-full blur-[100px]" />
       </div>
 
-      <div className="max-w-7xl mx-auto w-full relative z-10 mt-6 mb-12">
+      <div className="max-w-7xl mx-auto w-full relative z-10 px-4 sm:px-6 md:px-8 pt-8 md:pt-12 mb-12">
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="block w-6 h-px bg-(--gold)" />

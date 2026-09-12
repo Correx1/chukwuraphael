@@ -59,24 +59,24 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/60 z-1" />
 
       {/* Content */}
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-8 py-16 sm:px-16 sm:py-24 md:px-24 translate-y-10 sm:translate-y-16">
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-4 py-6 sm:px-16 sm:py-24 md:px-24 -translate-y-6 sm:-translate-y-4 md:translate-y-2">
         {/* Category Line */}
-        <div className="flex flex-col items-center gap-2 mb-4">
-          <p className="text-white/60 font-bold tracking-widest uppercase" style={{ fontSize: "clamp(0.9rem, 2vw, 1.3rem)" }}>
+        <div className="flex flex-col items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4">
+          <p className="text-white/60 font-bold tracking-widest uppercase" style={{ fontSize: "clamp(0.85rem, 2vw, 1.3rem)" }}>
             We Build
           </p>
           <span className="block w-6 h-[2px] bg-(--gold)" />
         </div>
 
         {/* Headline */}
-        <div ref={headlineRef} className="mb-6 sm:mb-8 max-w-3xl mx-auto">
+        <div ref={headlineRef} className="mb-4 sm:mb-8 max-w-3xl mx-auto">
           <h1 className="text-white font-extrabold tracking-tight leading-tight text-2xl sm:text-3xl md:text-4xl lg:text-5xl">
            Digital Systems That Help Businesses Operate Better
           </h1>
         </div>
 
         {/* Typewriter */}
-        <div ref={subtitleRef} className="mb-12 sm:mb-16 min-h-[1.8rem]">
+        <div ref={subtitleRef} className="mb-6 sm:mb-12 md:mb-16 min-h-[1.6rem] sm:min-h-[1.8rem]">
           {mounted && (
             <TypeAnimation
               sequence={[ 
@@ -117,7 +117,7 @@ export default function Hero() {
         </div>
 
         {/* Social Icons Row */}
-        <div className="flex gap-6 mt-8 items-center justify-center">
+        <div className="flex gap-6 mt-5 sm:mt-8 items-center justify-center">
           <Link
             href="https://www.linkedin.com/in/chukwu-raphael-8893a6249"
             target="_blank"

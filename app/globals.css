@@ -105,7 +105,20 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* ── Reusable component classes ── */
-.hero-h          { height: calc(100vh - 2 * var(--frame, 0px)); }
+.hero-h {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@media (min-width: 768px) {
+  .hero-h {
+    height: calc(100vh - 2 * var(--frame, 0px));
+    height: calc(100dvh - 2 * var(--frame, 0px));
+    min-height: calc(100vh - 2 * var(--frame, 0px));
+    min-height: calc(100dvh - 2 * var(--frame, 0px));
+  }
+}
 .hero-overlay    { background: linear-gradient(to bottom,rgba(8,8,8,.5) 0%,rgba(8,8,8,.25) 40%,rgba(8,8,8,.65) 80%,rgba(8,8,8,.95) 100%); }
 .hero-vignette   { background: radial-gradient(ellipse at center,transparent 35%,rgba(8,8,8,.6) 100%); }
 .hero-title      { font-size: clamp(2.2rem, 6.5vw, 9rem); font-family: var(--font-display); letter-spacing:-0.03em; line-height:1; }
