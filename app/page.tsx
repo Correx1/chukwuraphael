@@ -19,7 +19,7 @@ const jsonLd = {
       name: "Chukwuraphael",
       jobTitle: "Full-Stack Developer & Business Systems Engineer",
       url: "https://chukwuraphael.com",
-      image: "https://chukwuraphael.com/dp1.png",
+      image: "https://chukwuraphael.com/dp2.png",
       sameAs: [
         "https://github.com/Correx1",
         "https://www.linkedin.com/in/chukwu-raphael-8893a6249",
@@ -46,7 +46,7 @@ const jsonLd = {
       "@id": "https://chukwuraphael.com/#service",
       name: "Chukwuraphael — Business Systems & Web Engineering",
       url: "https://chukwuraphael.com",
-      image: "https://chukwuraphael.com/dp1.png",
+      image: "https://chukwuraphael.com/dp2.png",
       description:
         "Engineering custom web applications, e-commerce platforms, CRM/ERP management tools, and workflow automation for growing businesses.",
       provider: {

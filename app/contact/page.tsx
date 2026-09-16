@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     url: "/contact",
     images: [
       {
-        url: "/dp1.png",
+        url: "/dp2.png",
         width: 1200,
         height: 630,
         alt: "Contact Chukwuraphael",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "Contact Chukwuraphael | Full-Stack Developer",
     description:
       "Discuss web applications, e-commerce systems, CRM/ERP tooling, or workflow automations.",
-    images: ["/dp1.png"],
+    images: ["/dp2.png"],
   },
 };
 

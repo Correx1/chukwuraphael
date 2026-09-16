@@ -76,6 +76,10 @@ html.lenis, html.lenis body { height: auto; }
 ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
 ::selection { background: var(--gold-muted); color: var(--gold-light); }
 
+.custom-scrollbar::-webkit-scrollbar { width: 3px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.4); }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
 /* ── Keyframes ── */
 @keyframes kenBurns {
   from { transform: scale(1); }

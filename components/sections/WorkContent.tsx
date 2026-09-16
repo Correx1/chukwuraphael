@@ -27,6 +27,18 @@ function ProjectMediaSlider({
   const swiperRef = useRef<SwiperClass | null>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
+  if (!media || media.length === 0) {
+    return (
+      <div className="w-full h-full min-h-[260px] flex flex-col items-center justify-center bg-white/[0.03] border border-white/10 rounded-lg p-6 text-center">
+        <div className="w-12 h-12 rounded-full bg-(--gold)/10 border border-(--gold)/20 flex items-center justify-center text-(--gold) mb-3">
+          <span className="font-mono text-xs font-bold tracking-wider">ERP</span>
+        </div>
+        <p className="text-white/80 text-sm font-medium">{title}</p>
+        <p className="text-white/40 text-xs mt-1">Enterprise Internal Dashboard</p>
+      </div>
+    );
+  }
+
   const handleSlideChange = (swiper: SwiperClass) => {
     const activeIndex = swiper.realIndex;
     const currentMedia = media[activeIndex];
@@ -223,10 +235,7 @@ export default function WorkContent() {
       ],
       stack: ["React", "Tailwind CSS", "Laravel", "MySQL"],
       link: "",
-      media: [
-        { type: "image", url: "/bg3.png" },
-        { type: "image", url: "/bg1.png" },
-      ],
+      media: [],
     },
   ];
 

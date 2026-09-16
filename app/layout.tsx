@@ -3,6 +3,7 @@ import { Syne, Inter } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/providers/LenisProvider";
 import Navbar from "@/components/shared/Navbar";
+import TawkChat from "@/components/shared/TawkChat";
 
 const syne = Syne({
   variable: "--font-syne",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/dp1.png",
+        url: "/dp2.png",
         width: 1200,
         height: 630,
         alt: "Chukwuraphael — Full-Stack Developer & Business Systems Engineer",
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Chukwuraphael — Full-Stack Developer | Business Systems",
     description: "Building fast, reliable business systems: e-commerce, CRM, ERP, and custom web applications.",
-    images: ["/dp1.png"],
+    images: ["/dp2.png"],
   },
   robots: {
     index: true,
@@ -76,6 +77,7 @@ export default function RootLayout({
         <LenisProvider>
           <div className="app-container">
             <Navbar />
+            <TawkChat />
             {/* Film grain overlay */}
             <div className="noise-overlay" aria-hidden="true" />
             <div id="scroll-wrapper" className="scroll-wrapper">

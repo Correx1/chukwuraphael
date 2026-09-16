@@ -1,12 +1,40 @@
 "use client";
 
+import { useState } from "react";
 import { Mail, Send } from "lucide-react";
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
 
 export default function ContactContent() {
-  const handleSubmit = (e: React.FormEvent) => {
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Action details
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (res.ok) {
+        setStatus("success");
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        const data = await res.json();
+        setStatus("error");
+        setErrorMessage(data.error || "Failed to send message.");
+      }
+    } catch {
+      setStatus("error");
+      setErrorMessage("Network error. Please try again or use WhatsApp.");
+    }
   };
 
   return (
@@ -22,7 +50,7 @@ export default function ContactContent() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-size-[40px_40px]" />
       </div>
 
-      <div className="max-w-6xl mx-auto w-full relative z-10 mt-2 sm:mt-6 mb-8 sm:mb-12">
+      <div className="max-w-7xl mx-auto w-full relative z-10 px-4 sm:px-6 md:px-8 mt-2 sm:mt-6 mb-8 sm:mb-12">
         {/* Header */}
         <div className="flex items-center gap-3 mb-3">
           <span className="block w-6 h-px bg-(--gold)" />
@@ -41,6 +69,16 @@ export default function ContactContent() {
           <div className="order-1 md:order-2 md:col-span-7 bg-white/5 border border-white/10 rounded-xl p-5 sm:p-7 md:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden group transition-all duration-300 hover:border-(--gold)/30">
             <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-(--gold) group-hover:w-full transition-all duration-500" />
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+              {status === "success" && (
+                <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-medium">
+                  Message sent successfully! Raphael will get back to you shortly.
+                </div>
+              )}
+              {status === "error" && (
+                <div className="p-4 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm font-medium">
+                  {errorMessage}
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label htmlFor="name" className="block text-[0.7rem] sm:text-xs uppercase tracking-widest text-white/60 mb-2 font-bold">
@@ -50,6 +88,8 @@ export default function ContactContent() {
                     type="text"
                     id="name"
                     required
+                    value={formData.name}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
                     placeholder="Your name"
                     className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 sm:px-5 sm:py-3.5 text-sm sm:text-base text-white focus:border-(--gold) focus:bg-white/10 focus:outline-none transition-all duration-300 placeholder:text-white/30"
                   />
@@ -62,6 +102,8 @@ export default function ContactContent() {
                     type="email"
                     id="email"
                     required
+                    value={formData.email}
+                    onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                     placeholder="you@company.com"
                     className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 sm:px-5 sm:py-3.5 text-sm sm:text-base text-white focus:border-(--gold) focus:bg-white/10 focus:outline-none transition-all duration-300 placeholder:text-white/30"
                   />
@@ -76,6 +118,8 @@ export default function ContactContent() {
                   id="message"
                   rows={4}
                   required
+                  value={formData.message}
+                  onChange={(e) => setFormData((prev) => ({ ...prev, message: e.target.value }))}
                   placeholder="Tell me about your project..."
                   className="w-full bg-white/5 border border-white/15 rounded-lg px-4 py-3 sm:px-5 sm:py-3.5 text-sm sm:text-base text-white focus:border-(--gold) focus:bg-white/10 focus:outline-none transition-all duration-300 resize-none placeholder:text-white/30"
                 />
@@ -83,9 +127,10 @@ export default function ContactContent() {
 
               <button
                 type="submit"
-                className="btn-gold flex items-center justify-center gap-3 px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base font-bold tracking-wider transition-colors duration-300 w-full cursor-pointer group"
+                disabled={status === "loading"}
+                className="btn-gold flex items-center justify-center gap-3 px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base font-bold tracking-wider transition-colors duration-300 w-full cursor-pointer group disabled:opacity-50"
               >
-                <span>Send Message</span>
+                <span>{status === "loading" ? "Sending..." : "Send Message"}</span>
                 <Send size={15} className="transform group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-300" />
               </button>
             </form>

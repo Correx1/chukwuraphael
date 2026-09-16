@@ -43,7 +43,7 @@ export default function ServicesContent() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-size-[40px_40px]" />
       </div>
 
-      <div className="max-w-5xl mx-auto w-full relative z-10 px-6 pt-10 md:px-8 md:pt-16 mb-1">
+      <div className="max-w-7xl mx-auto w-full relative z-10 px-4 sm:px-6 md:px-8 pt-8 md:pt-14 mb-1">
         {/* Header */}
         <div className="flex items-center gap-3 mb-4">
           <span className="block w-6 h-px bg-(--gold)" />
