@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Code, FileText, Briefcase, MapPin, Calendar, Quote, Globe, Zap, Settings, GitBranch, Monitor, Check, Layout, Search, Database, Gauge, CreditCard, Cloud, ShieldCheck, Cpu, Mail, Sparkles, Plus, Minus, ArrowUpRight } from "lucide-react";
@@ -8,22 +8,25 @@ import { FaReact, FaLaravel } from "react-icons/fa6";
 import { SiTailwindcss, SiSanity, SiTypescript } from "react-icons/si";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
+import type { Swiper as SwiperClass } from "swiper";
 import Footer from "@/components/shared/Footer";
 import Marquee from "react-fast-marquee";
 import "swiper/css";
 import "swiper/css/pagination";
 
 const CLIENT_LOGOS = [
-  { id: 1, image: "/portfolio/noplincms.png" },
-  { id: 2, image: "/portfolio/xertify.png" },
-  { id: 3, image: "/portfolio/ecom1.png" },
-  { id: 4, image: "/portfolio/corrconsult.png" },
-  { id: 5, image: "/portfolio/noplincms2.png" },
-  { id: 6, image: "/portfolio/ecom2.png" },
+  { id: 1, name: "Clautechzs", image: "/brands/clautechzs.png" },
+  { id: 2, name: "Noplin", image: "/brands/noplin.png" },
+  { id: 3, name: "School Pilot", image: "/brands/schoolpilot.png" },
+  { id: 4, name: "Nomadlt", image: "/brands/nomadlt.png" },
+  { id: 5, name: "Thrive", image: "/brands/thrive.png" },
+  { id: 6, name: "Bluesky", image: "/brands/bluesky_logo2.png" },
 ];
+
 
 export default function AboutContent() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const testimonialSwiperRef = useRef<SwiperClass | null>(null);
   return (
     <main className="min-h-screen flex flex-col justify-between text-white relative pb-0">
       {/* Background shapes (subtle ambient look) */}
@@ -52,7 +55,7 @@ export default function AboutContent() {
             <div className="relative w-full h-full overflow-hidden border border-white/10 bg-white/5 aspect-square">
               <Image
                 src="/dp2.png"
-                alt="Chukwuraphael - Full-Stack Developer & Business Systems Engineer Portrait"
+                alt="Chukwuraphael - Web Developer & IT / Technical support specialist Portrait"
                 width={600}
                 height={600}
                 className="w-full h-full object-cover"
@@ -124,7 +127,7 @@ export default function AboutContent() {
                   >
                     <Image
                       src={logo.image}
-                      alt="Client Logo"
+                      alt={logo.name}
                       fill
                       className="object-contain"
                     />
@@ -164,13 +167,13 @@ export default function AboutContent() {
                 tag: "CUSTOM ERP AND CRM",
                 title: "Enterprise Portals & Operations",
                 desc: "Custom business dashboards, operations management, and automated workflows.",
-                image: "/portfolio/xertify.png",
+                image: "/portfolio/dashboard.png",
               },
               {
-                tag: "BUSINESS CMS SYSTEM",
-                title: "Headless Content Management",
-                desc: "Flexible headless content systems built for effortless team publishing.",
-                image: "/portfolio/noplincms.png",
+                tag: "IT / TECHNICAL SUPPORT",
+                title: "Operations & Technical Support",
+                desc: "Reliable remote IT operations, system troubleshooting, workflow automation, and infrastructure maintenance.",
+                image: "/portfolio/techsupport.png",
               },
             ].map((card) => (
               <div
@@ -182,7 +185,7 @@ export default function AboutContent() {
                   src={card.image}
                   alt={card.title}
                   fill
-                  className="object-cover object-top opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700 ease-out"
+                  className="object-cover object-center opacity-45 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700 ease-out"
                 />
 
                 {/* Dark Gradient Scrim Overlay */}
@@ -247,10 +250,11 @@ export default function AboutContent() {
             <div className="lg:col-span-6 flex flex-col gap-4.5 sm:gap-5 order-2">
               {[
                 { title: "Website & Sales Funnels", icon: Globe },
-                { title: "GMB & SEO Optimization", icon: Search },
+                { title: "Search Engine Optimization (SEO)", icon: Search },
+                { title: "Google Business Profile (Google My Business)", icon: MapPin },
                 { title: "AI & Intelligent Web Apps", icon: Cpu },
-                { title: "Landing Pages & Conversions", icon: FileText },
                 { title: "Payment & API Integrations", icon: CreditCard },
+                { title: "Business Workflow & Process Automation", icon: Zap },
                 { title: "Technical Operations & Maintenance", icon: Settings },
                 { title: "Professional Email & Domains", icon: Mail },
               ].map((item) => {
@@ -363,26 +367,36 @@ export default function AboutContent() {
               {[
                 {
                   id: "01",
-                  question: "How long does a typical project take to complete?",
-                  answer: "Standard web projects and custom CMS setups typically take 2 to 4 weeks from scoping to production deployment. Larger ERP/CRM platforms or enterprise workflow architectures range between 4 to 8 weeks depending on project specifications.",
-                },
-                {
-                  id: "02",
                   question: "Can you work with my existing brand and designs?",
                   answer: "Yes, absolutely. Whether you already have Figma prototypes, an existing brand identity, or an active codebase that needs modernization, I seamlessly integrate and build upon your existing assets.",
                 },
                 {
+                  id: "02",
+                  question: "How do your pricing and payment milestones work?",
+                  answer: "Projects are priced transparently based on defined deliverables with no hidden charges. Payments are usually split into structured milestones (deposit to commence work and upon final delivery, testing, and deployment).",
+                },
+                {
                   id: "03",
-                  question: "What makes your development process unique?",
-                  answer: "Instead of just writing frontend templates, I engineer comprehensive digital systems. Combining high-converting design with automated backend pipelines, fast load speeds, and intuitive CMS dashboards ensures your site directly drives business revenue.",
+                  question: "Can non-technical team members easily manage content and updates?",
+                  answer: "Yes. Every website or portal includes an intuitive, user-friendly CMS dashboard (like Sanity or a custom admin portal) allowing anyone on your team to create, edit, or delete content, products, and media without touching code.",
                 },
                 {
                   id: "04",
-                  question: "Do you offer ongoing support after the project is completed?",
-                  answer: "Yes, I provide ongoing maintenance, security updates, server monitoring, and continuous feature expansion packages to keep your platform fast, secure, and scaling smoothly.",
+                  question: "Do you help with Google Business Profile (GMB) and SEO ranking?",
+                  answer: "Yes. I handle complete Google Business Profile setup, verification assistance, category targeting, local map pack optimization, and on-page technical SEO so local and international customers easily discover your business.",
                 },
                 {
                   id: "05",
+                  question: "What makes your development process unique?",
+                  answer: "Instead of just delivering surface-level templates, I engineer comprehensive digital systems. Combining high-converting design with automated backend pipelines, fast load speeds, secure checkouts, and reliable business logic ensures your platform drives measurable revenue.",
+                },
+                {
+                  id: "06",
+                  question: "Do you offer ongoing IT support and maintenance after launch?",
+                  answer: "Yes. I offer ongoing technical support, system health monitoring, regular security updates, automated backups, and on-demand feature expansion packages to ensure your platform runs uninterrupted 24/7.",
+                },
+                {
+                  id: "07",
                   question: "How do you handle confidentiality and intellectual property rights?",
                   answer: "You retain 100% full ownership of all custom code, assets, and intellectual property upon project completion. I am also glad to sign standard Non-Disclosure Agreements (NDAs) prior to scoping.",
                 },
@@ -445,33 +459,61 @@ export default function AboutContent() {
           </div>
 
           {/* Swiper Slider Block */}
-          <div className="max-w-2xl mx-auto w-full">
+          <div
+            className="max-w-2xl mx-auto w-full"
+            onMouseEnter={() => {
+              testimonialSwiperRef.current?.autoplay?.stop();
+            }}
+            onMouseLeave={() => {
+              testimonialSwiperRef.current?.autoplay?.start();
+            }}
+          >
             <Swiper
               modules={[Autoplay, Pagination]}
-              autoplay={{ delay: 5000, disableOnInteraction: false }}
+              autoplay={{ delay: 9000, disableOnInteraction: false }}
               pagination={{ clickable: true }}
               loop={true}
+              onSwiper={(swiper) => {
+                testimonialSwiperRef.current = swiper;
+              }}
               className="w-full testimonials-swiper"
             >
               {[
                 {
-                  quote: "Raphael is an absolute lifesaver. Not only did he streamline our client onboarding workflows using Zapier, but he also rebuilt our portal dashboard in React. His versatility is unmatched.",
-                  author: "Sarah Jenkins",
-                  role: "Founder",
-                  company: "Nexus Growth Partners"
+                  quote:
+                    "He handles both our technical support and frontend development here at Noplin, managing our daily operations and delivering multiple web projects for us. We literally call him Merlin because of his speed and how he consistently pulls off quality results right on schedule. I highly recommend him to anyone looking for someone reliable.",
+                  author: "Mr. Godwin Chibuike",
+                  role: "CEO",
+                  company: "Noplin Ltd",
                 },
                 {
-                  quote: "A brilliant developer with an eye for detail. Raphael took our complex Figma layouts and translated them into clean, high-performance Tailwind code with smooth GSAP animations.",
-                  author: "Marcus Chen",
-                  role: "CTO",
-                  company: "Aether Interactive"
+                  quote:
+                    "When we launched our e-commerce store last year, he built the entire platform from scratch, and we have successfully processed over 270 orders so far. What I love most is how seamless order and inventory management became for us. Whether sales happen online or in our shop, everything stays recorded and updates automatically. He still handles our site updates and maintenance till date.",
+                  author: "Mr. Claudio Anagbogu",
+                  role: "Director",
+                  company: "Clautechzs",
                 },
                 {
-                  quote: "We hired Raphael to manage our calendars and coordinate project deliverables. He went above and beyond, automating our data reporting systems and saving our team over 10 hours a week.",
-                  author: "Elena Rostova",
-                  role: "Operations Director",
-                  company: "Zenith Solutions"
-                }
+                  quote:
+                    "He rebuilt our company website from the ground up and did an exceptional job. The site is now clean, super fast on mobile, and well-optimized for Google search, which has brought in steady client inquiries for our consulting services. Working with him was smooth from start to finish.",
+                  author: "Lead Consultant",
+                  role: "CEO",
+                  company: "Thrive Consult",
+                },
+                {
+                  quote:
+                    "Getting our online store built for Cadetmart made selling products so much easier for us. Customers place orders and pay without issues, and our team tracks inventory without any manual headaches. He really understood what our retail business needed and delivered a dependable system.",
+                  author: "Harmony Oluchi",
+                  role: "Business Owner",
+                  company: "Cadetmart",
+                },
+                {
+                  quote:
+                    "He helped our team set up our entire digital foundation, from our official company domain emails to Google business profiles and digital signature workflows. Beyond the initial setup, he is always available whenever we need technical support. If you need someone dependable for your business operations, you are in great hands.",
+                  author: "Mr. Confidence Aamchree",
+                  role: "Co-Founder",
+                  company: "Nomad International",
+                },
               ].map((t, i) => (
                 <SwiperSlide key={i} className="pb-10">
                   <div className="bg-white/2 border border-white/5 rounded-lg p-8 backdrop-blur-sm relative min-h-[220px] flex flex-col justify-between hover:border-(--gold)/20 transition-all duration-300">
@@ -484,7 +526,7 @@ export default function AboutContent() {
                         {t.author}
                       </span>
                       <span className="block text-[10px] text-(--gold)/70 uppercase tracking-widest mt-0.5 font-light">
-                        {t.role} — {t.company}
+                        {t.role}, {t.company}
                       </span>
                     </div>
                   </div>

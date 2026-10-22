@@ -106,7 +106,7 @@ function ProjectMediaSlider({
                 playsInline
                 preload="metadata"
                 onEnded={handleVideoEnded}
-                className="w-full h-full object-cover rounded-lg"
+                className="w-full h-full object-cover object-top rounded-lg"
               />
             ) : (
               <div className="relative w-full h-full">
@@ -148,7 +148,6 @@ export default function WorkContent() {
       link: "https://clautechzs.com",
       media: [
         { type: "image", url: "/portfolio/ecom1.png" },
-        { type: "image", url: "/portfolio/ecom2.png" },
         { type: "image", url: "/portfolio/ecom3.png" },
         { type: "image", url: "/portfolio/ecom4.png" },
       ],
@@ -164,19 +163,51 @@ export default function WorkContent() {
         "Dedicated client dashboard that lets clients view project progress, messages, and invoices in one secure place.",
         "AI-powered assistant that auto-generates task breakdowns and structures deliverables",
         "Leads management to capture contact form inquiries, promote submissions to active leads, and track deals.",
-        "Flexible billing engine with six different professional invoice templates that dynamically structure financial statements.",
       ],
       stack: ["Next.js", "Supabase", "AI SDK", "Tailwind CSS"],
+     
+      media: [
+        { type: "image", url: "/portfolio/noplincrm.png" },
+        { type: "video", url: "/portfolio/noplincmsvid2.mp4" },
+     
+        { type: "video", url: "/portfolio/noplincmsvid3.mp4" },
+       
+      ],
+    },
+    {
+      category: "Agency Multi-Page Website & Ecosystem",
+      title: "Noplin Website & CRM",
+      summary:
+        "A multi-page agency website built for Noplin Ltd. It showcases their services, displays past client projects, and connects directly to their internal CRM so new inquiries are received instantly.",
+      outcome: "",
+      bullets: [
+        "Multi-page website with clean layouts for agency services, portfolio projects, and client reviews.",
+        "Contact forms connect directly to their CRM so incoming client messages are never missed.",
+        "Fast loading speed and mobile-friendly design across all phones, tablets, and computers.",
+        "Clear layout and search engine optimization (SEO) to help the agency get discovered on Google.",
+      ],
+      stack: ["Next.js", "TypeScript", "Tailwind CSS"],
       link: "https://noplin.com",
       media: [
-        { type: "image", url: "/portfolio/noplincms.png" },
-        { type: "video", url: "/portfolio/noplincmsvid2.mp4" },
-        { type: "image", url: "/portfolio/noplincms3.png" },
-        { type: "video", url: "/portfolio/noplincmsvid3.mp4" },
-        { type: "image", url: "/portfolio/noplincms5.png" },
-        { type: "image", url: "/portfolio/noplincms6.png" },
-        { type: "image", url: "/portfolio/noplincms7.png" },
-        { type: "image", url: "/portfolio/noplincms8.png" },
+        { type: "image", url: "/portfolio/noplin.png" },
+      ],
+    },
+    {
+      category: "Enterprise Management System",
+      title: "School Pilot ERP",
+      summary:
+        "An all-in-one institutional ERP platform engineered to manage student records, grading curves, administrative reporting, and tuition fee billing.",
+      outcome: "",
+      bullets: [
+        "Centralized student database for academic records, enrollment, and attendance logs.",
+        "Automated grading curves and report card generators with instant GPA calculations.",
+        "Tuition billing and fee management with automatic PDF invoicing and receipt generation.",
+        "Granular administrative controls with role-based staff and teacher permissions.",
+      ],
+      stack: ["React", "Tailwind CSS", "Laravel", "MySQL"],
+      link: "",
+      media: [
+        { type: "image", url: "/portfolio/schoolpilot2.png" },
       ],
     },
     {
@@ -198,7 +229,6 @@ export default function WorkContent() {
         { type: "image", url: "/portfolio/xertify.png" },
         { type: "image", url: "/portfolio/xertify3.png" },
         { type: "image", url: "/portfolio/xertify5.png" },
-        { type: "image", url: "/portfolio/xertify6.png" },
       ],
     },
     {
@@ -220,22 +250,6 @@ export default function WorkContent() {
         { type: "image", url: "/portfolio/corrconsult2.png" },
         { type: "image", url: "/portfolio/corrconsult3.png" },
       ],
-    },
-    {
-      category: "Enterprise App",
-      title: "School Pilot ERP",
-      summary:
-        "An all-in-one ERP system helping institutions manage student records, grading sheets, accounting logs, and teacher rosters.",
-      // TODO: Add outcome metric for School Pilot ERP (e.g. "Automated grading sheets and financial reports for X students")
-      outcome: "",
-      bullets: [
-        "Advanced course grading curves and automated GPA calculation.",
-        "Automatic PDF invoicing and transactional SMS notifications.",
-        "Comprehensive administrator controls with granular staff permissions.",
-      ],
-      stack: ["React", "Tailwind CSS", "Laravel", "MySQL"],
-      link: "",
-      media: [],
     },
   ];
 
@@ -268,12 +282,12 @@ export default function WorkContent() {
               <article
                 key={proj.title}
                 id={proj.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-                className={`bg-white/2 border border-white/5 rounded-2xl p-3 sm:p-4 md:p-4 flex flex-col ${
+                className={`bg-white/2 border border-white/5 rounded-2xl p-4 sm:p-5 md:p-6 flex flex-col ${
                   isEven ? "md:flex-row" : "md:flex-row-reverse"
-                } gap-4 md:gap-6 items-center hover:border-(--gold)/20 transition-all duration-500 shadow-2xl scroll-mt-24`}
+                } gap-5 md:gap-8 items-center md:min-h-[460px] hover:border-(--gold)/20 transition-all duration-500 shadow-2xl scroll-mt-24`}
               >
                 {/* Left/Right Column: Swiper Media (50% width inside card) */}
-                <div className="w-full md:w-[50%] aspect-4/3 md:aspect-3/2 relative z-10 rounded-xl overflow-hidden border border-white/10 bg-white/5 shadow-lg">
+                <div className="w-full md:w-1/2 aspect-4/3 sm:aspect-16/10 relative z-10 rounded-xl overflow-hidden border border-white/10 bg-white/5 shadow-lg">
                   <ProjectMediaSlider
                     media={proj.media}
                     title={proj.title}
@@ -281,66 +295,70 @@ export default function WorkContent() {
                   />
                 </div>
 
-                {/* Left/Right Column: Text Content (48% width inside card) */}
-                <div className="w-full md:w-[50%] space-y-4">
-                  <div>
-                    {/* Underlined Category */}
-                    <span className="text-(--gold) text-xs font-bold uppercase tracking-[0.2em] block w-fit pb-1.5">
-                      {proj.category}
-                    </span>
-                    <h2 className="font-display font-extrabold text-2xl md:text-3xl lg:text-4xl text-white tracking-tight leading-tight mt-4">
-                      {proj.title}
-                    </h2>
-                  </div>
-
-                  <p className="text-white/70 text-sm md:text-base font-light leading-relaxed">
-                    {proj.summary}
-                  </p>
-
-                  <ul className="list-disc pl-5 space-y-2 text-xs md:text-sm text-white/50 font-light leading-relaxed">
-                    {proj.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx}>{bullet}</li>
-                    ))}
-                  </ul>
-
-                  {proj.outcome && (
-                    <div className="flex items-center gap-2 text-xs md:text-sm text-(--gold) font-medium bg-(--gold)/10 border border-(--gold)/20 px-3.5 py-2.5 rounded-lg">
-                      <span className="font-bold uppercase tracking-wider text-[10px] text-(--gold-light) shrink-0">
-                        Key Outcome:
+                {/* Left/Right Column: Text Content (50% width inside card) */}
+                <div className="w-full md:w-1/2 flex flex-col justify-between py-1">
+                  <div className="space-y-3.5">
+                    <div>
+                      {/* Underlined Category */}
+                      <span className="text-(--gold) text-xs font-bold uppercase tracking-[0.2em] block w-fit pb-1">
+                        {proj.category}
                       </span>
-                      <span>{proj.outcome}</span>
+                      <h2 className="font-display font-extrabold text-2xl md:text-3xl lg:text-[2rem] text-white tracking-tight leading-tight mt-1.5">
+                        {proj.title}
+                      </h2>
                     </div>
-                  )}
 
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {proj.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-[0.7rem] tracking-wider text-white/40 font-mono bg-white/5 px-2.5 py-0.5 rounded border border-white/5"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                    <p className="text-white/70 text-sm md:text-base font-light leading-relaxed">
+                      {proj.summary}
+                    </p>
+
+                    <ul className="list-disc pl-5 space-y-2 text-xs md:text-sm text-white/50 font-light leading-relaxed">
+                      {proj.bullets.map((bullet, bIdx) => (
+                        <li key={bIdx}>{bullet}</li>
+                      ))}
+                    </ul>
+
+                    {proj.outcome && (
+                      <div className="flex items-center gap-2 text-xs md:text-sm text-(--gold) font-medium bg-(--gold)/10 border border-(--gold)/20 px-3.5 py-2.5 rounded-lg">
+                        <span className="font-bold uppercase tracking-wider text-[10px] text-(--gold-light) shrink-0">
+                          Key Outcome:
+                        </span>
+                        <span>{proj.outcome}</span>
+                      </div>
+                    )}
                   </div>
 
-                  <div className="pt-6">
-                    {proj.link && proj.link !== "#" ? (
-                      <Link
-                        href={proj.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-(--gold) hover:text-(--gold-light) font-semibold text-xs tracking-wider uppercase transition-colors duration-300 group cursor-pointer"
-                      >
-                        <span>View Project</span>
-                        <span className="transform group-hover:translate-x-1.5 transition-transform duration-300">
-                          →
+                  <div className="pt-5 mt-auto space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {proj.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[0.7rem] tracking-wider text-white/40 font-mono bg-white/5 px-2.5 py-0.5 rounded border border-white/5"
+                        >
+                          {tech}
                         </span>
-                      </Link>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 text-white/40 font-semibold text-xs tracking-wider uppercase cursor-not-allowed select-none bg-white/5 px-3 py-1.5 rounded border border-white/10">
-                        <span>Private / Client Project</span>
-                      </span>
-                    )}
+                      ))}
+                    </div>
+
+                    <div>
+                      {proj.link && proj.link !== "#" ? (
+                        <Link
+                          href={proj.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-(--gold) hover:text-(--gold-light) font-semibold text-xs tracking-wider uppercase transition-colors duration-300 group cursor-pointer"
+                        >
+                          <span>View Project</span>
+                          <span className="transform group-hover:translate-x-1.5 transition-transform duration-300">
+                            →
+                          </span>
+                        </Link>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-white/40 font-semibold text-xs tracking-wider uppercase cursor-not-allowed select-none bg-white/5 px-3 py-1.5 rounded border border-white/10">
+                          <span>Private / Client Project</span>
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </article>

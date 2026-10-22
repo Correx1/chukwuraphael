@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import WorkContent from "@/components/sections/WorkContent";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Selected Projects | Full-Stack Developer",
+  title: "Portfolio & Selected Projects | Web Developer & IT / Technical support specialist",
   description:
-    "Explore full-stack web applications, e-commerce platforms, custom agency CRMs, ERP solutions, and headless CMS integrations engineered by Chukwuraphael.",
+    "Explore web applications, e-commerce platforms, custom agency CRMs, ERP solutions, and IT systems engineered by Chukwuraphael.",
   alternates: {
     canonical: "/work",
   },
   openGraph: {
-    title: "Portfolio & Selected Projects | Chukwuraphael — Full-Stack Developer",
+    title: "Portfolio & Selected Projects | Chukwuraphael — Web Developer & IT / Technical support specialist",
     description:
-      "Explore full-stack web applications, e-commerce platforms, custom agency CRMs, ERP solutions, and headless CMS integrations.",
+      "Explore web applications, e-commerce platforms, custom agency CRMs, ERP solutions, and headless CMS integrations.",
     url: "/work",
     images: [
       {
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio & Selected Projects | Chukwuraphael",
+    title: "Portfolio & Selected Projects | Chukwuraphael — Web Developer & IT / Technical support specialist",
     description:
-      "Full-stack applications, custom CRMs, e-commerce platforms, and ERP business systems.",
+      "Web applications, custom CRMs, e-commerce platforms, and ERP business systems.",
     images: ["/portfolio/ecom1.png"],
   },
 };

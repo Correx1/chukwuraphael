@@ -46,7 +46,7 @@ export default function Hero() {
         <div className="relative w-full h-full">
           <Image
             src="/dp2.png"
-            alt="Chukwuraphael — Full-Stack Developer and Business Systems Engineer background"
+            alt="Chukwuraphael — Web Developer & IT / Technical support specialist"
             fill
             priority
             className="object-cover object-center slide-bg"
@@ -65,7 +65,7 @@ export default function Hero() {
         {/* Category Line */}
         <div className="flex flex-col items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4">
           <p className="text-white/60 font-bold tracking-widest uppercase" style={{ fontSize: "clamp(0.85rem, 2vw, 1.3rem)" }}>
-            We Build
+           I Build and Manage
           </p>
           <span className="block w-6 h-[2px] bg-(--gold)" />
         </div>

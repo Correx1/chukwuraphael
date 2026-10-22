@@ -11,11 +11,29 @@ export async function POST(req: Request) {
       );
     }
 
-    const contactEmail = process.env.CONTACT_EMAIL || "chukwuraphael795@gmail.com";
+    const contactEmail = process.env.CONTACT_EMAIL || "raphaelp795@gmail.com";
     const resendApiKey = process.env.RESEND_API_KEY;
     const fromEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
 
-    // 1. Send Resend Email Notifications (Admin notification + Client Auto-Reply)
+    // 1. Send to Google Sheets & Apps Script (handles spreadsheet logging + automated emails)
+    const googleScriptUrl =
+      process.env.GOOGLE_SCRIPT_URL ||
+      process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL;
+
+    if (googleScriptUrl) {
+      try {
+        await fetch(googleScriptUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, message }),
+          redirect: "follow",
+        });
+      } catch (sheetErr) {
+        console.error("Google Apps Script forwarding error:", sheetErr);
+      }
+    }
+
+    // 2. Send Resend Email Notifications (Admin notification + Client Auto-Reply)
     if (resendApiKey) {
       try {
         // A. Send notification to Raphael
@@ -41,7 +59,7 @@ export async function POST(req: Request) {
                   <div style="background: #181818; padding: 16px; border-radius: 8px; border: 1px solid #2a2a2a; margin-top: 8px; line-height: 1.6; white-space: pre-wrap;">${message}</div>
                 </div>
                 <div style="margin-top: 24px; font-size: 12px; color: #888;">
-                  Received from chukwuraphael.com portfolio contact form.
+                  Received from chukwuraphael.vercel.app portfolio contact form.
                 </div>
               </div>
             `,
@@ -71,7 +89,7 @@ export async function POST(req: Request) {
                 <p style="color: #ccc; line-height: 1.6;">If it's urgent, feel free to connect with me directly on <a href="https://wa.link/n7yp6l" style="color: #10b981; font-weight: bold; text-decoration: none;">WhatsApp</a>.</p>
                 <br />
                 <p style="margin: 0; color: #ffffff; font-weight: bold;">Chukwu Raphael</p>
-                <p style="margin: 4px 0 0 0; color: #f59e0b; font-size: 13px;">Full-Stack Developer & Business Systems Engineer</p>
+                <p style="margin: 4px 0 0 0; color: #f59e0b; font-size: 13px;">Web Developer & IT / Technical support specialist</p>
               </div>
             `,
           }),

@@ -143,13 +143,13 @@ export default function ContactContent() {
               <div className="absolute bottom-0 left-0 w-0 h-[2px] bg-(--gold) group-hover:w-full transition-all duration-500" />
               <h2 className="text-(--gold) text-xs font-bold uppercase tracking-[0.15em] mb-4">Direct Contact</h2>
               <a
-                href="mailto:chukwuraphael795@gmail.com"
+                href="mailto:raphaelp795@gmail.com"
                 className="flex items-center gap-4 text-white/80 hover:text-(--gold) transition-colors duration-300 group"
               >
                 <div className="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-xl bg-(--gold)/10 border border-(--gold)/30 text-(--gold) group-hover:bg-(--gold) group-hover:text-black transition-all duration-500 shrink-0">
                   <Mail size={18} />
                 </div>
-                <span className="text-sm sm:text-base font-light tracking-wide break-all">chukwuraphael795@gmail.com</span>
+                <span className="text-sm sm:text-base font-light tracking-wide break-all">raphaelp795@gmail.com</span>
               </a>
             </div>
 
@@ -204,3 +204,8 @@ export default function ContactContent() {
     </main>
   );
 }
+
+
+
+
+

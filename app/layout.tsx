@@ -20,29 +20,30 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://chukwuraphael.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://chukwuraphael.vercel.app"),
   title: {
-    default: "Chukwuraphael — Full-Stack Developer | Business Systems",
+    default: "Chukwuraphael — Web Developer & IT / Technical support specialist",
     template: "%s | Chukwuraphael",
   },
   description:
-    "Portfolio of Chukwuraphael — Full-Stack Developer building robust business systems: e-commerce platforms, CRM, ERP, custom web applications, and workflow automations.",
+    "Portfolio of Chukwuraphael — Web Developer & IT / Technical support specialist building robust business systems: e-commerce platforms, CRM, ERP, custom web applications, and workflow automations.",
   keywords: [
-    "full-stack developer",
+    "web developer",
+    "IT support",
+    "technical support specialist",
     "business systems",
     "e-commerce",
     "CRM",
     "ERP",
     "CMS",
-    "web developer",
     "workflow automation",
     "Nigeria",
   ],
   authors: [{ name: "Chukwuraphael", url: "https://github.com/Correx1" }],
   creator: "Chukwuraphael",
   openGraph: {
-    title: "Chukwuraphael — Full-Stack Developer | Business Systems",
-    description: "Building fast, reliable business systems: e-commerce, CRM, ERP, and custom web applications.",
+    title: "Chukwuraphael — Web Developer & IT / Technical support specialist",
+    description: "Building fast, reliable web systems: e-commerce, CRM, ERP, and IT operations.",
     type: "website",
     locale: "en_US",
     images: [
@@ -50,14 +51,14 @@ export const metadata: Metadata = {
         url: "/dp2.png",
         width: 1200,
         height: 630,
-        alt: "Chukwuraphael — Full-Stack Developer & Business Systems Engineer",
+        alt: "Chukwuraphael — Web Developer & IT / Technical support specialist",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chukwuraphael — Full-Stack Developer | Business Systems",
-    description: "Building fast, reliable business systems: e-commerce, CRM, ERP, and custom web applications.",
+    title: "Chukwuraphael — Web Developer & IT / Technical support specialist",
+    description: "Building fast, reliable web systems: e-commerce, CRM, ERP, and IT operations.",
     images: ["/dp2.png"],
   },
   robots: {

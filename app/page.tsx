@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 
 export const metadata: Metadata = {
-  title: "Chukwuraphael — Full-Stack Developer | Business Systems",
+  title: "Chukwuraphael — Web Developer & IT / Technical support specialist",
   description:
-    "Full-Stack Developer specializing in building high-performance business systems: e-commerce platforms, CRM & ERP software, custom dashboards, and workflow automations.",
+    "Web Developer & IT / Technical support specialist specializing in building high-performance web applications, e-commerce platforms, CRM & ERP software, custom dashboards, and workflow automations.",
   alternates: {
     canonical: "/",
   },
@@ -15,18 +15,20 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://chukwuraphael.com/#person",
+      "@id": "https://chukwuraphael.vercel.app/#person",
       name: "Chukwuraphael",
-      jobTitle: "Full-Stack Developer & Business Systems Engineer",
-      url: "https://chukwuraphael.com",
-      image: "https://chukwuraphael.com/dp2.png",
+      jobTitle: "Web Developer & IT / Technical support specialist",
+      url: "https://chukwuraphael.vercel.app",
+      image: "https://chukwuraphael.vercel.app/dp2.png",
       sameAs: [
         "https://github.com/Correx1",
         "https://www.linkedin.com/in/chukwu-raphael-8893a6249",
         "https://wa.link/n7yp6l",
       ],
       knowsAbout: [
-        "Full-Stack Web Development",
+        "Web Development",
+        "IT Support",
+        "Technical Support",
         "React",
         "Next.js",
         "Laravel",
@@ -39,18 +41,18 @@ const jsonLd = {
         "Workflow Automation",
       ],
       description:
-        "Full-Stack Developer building robust business systems, e-commerce, CRM, ERP, and custom digital applications.",
+        "Web Developer & IT / Technical support specialist building robust business systems, e-commerce, CRM, ERP, and custom digital applications.",
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://chukwuraphael.com/#service",
-      name: "Chukwuraphael — Business Systems & Web Engineering",
-      url: "https://chukwuraphael.com",
-      image: "https://chukwuraphael.com/dp2.png",
+      "@id": "https://chukwuraphael.vercel.app/#service",
+      name: "Chukwuraphael — Web Development & IT Support",
+      url: "https://chukwuraphael.vercel.app",
+      image: "https://chukwuraphael.vercel.app/dp2.png",
       description:
         "Engineering custom web applications, e-commerce platforms, CRM/ERP management tools, and workflow automation for growing businesses.",
       provider: {
-        "@id": "https://chukwuraphael.com/#person",
+        "@id": "https://chukwuraphael.vercel.app/#person",
       },
       areaServed: {
         "@type": "Country",
