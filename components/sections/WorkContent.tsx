@@ -39,6 +39,8 @@ function ProjectMediaSlider({
     );
   }
 
+  const hasMultipleSlides = media.length > 1;
+
   const handleSlideChange = (swiper: SwiperClass) => {
     const activeIndex = swiper.realIndex;
     const currentMedia = media[activeIndex];
@@ -52,24 +54,26 @@ function ProjectMediaSlider({
     });
 
     if (currentMedia.type === "video") {
-      swiper.autoplay.stop();
+      swiper.autoplay?.stop();
       const activeVideo = videoRefs.current[activeIndex];
       if (activeVideo) {
         activeVideo.currentTime = 0;
         activeVideo.play().catch((err) => {
           console.log("Video playback interrupted or blocked:", err);
-          setTimeout(() => {
-            swiper.slideNext();
-          }, 6000);
+          if (hasMultipleSlides) {
+            setTimeout(() => {
+              swiper.slideNext();
+            }, 6000);
+          }
         });
       }
     } else {
-      swiper.autoplay.start();
+      swiper.autoplay?.start();
     }
   };
 
   const handleVideoEnded = () => {
-    if (swiperRef.current) {
+    if (hasMultipleSlides && swiperRef.current) {
       swiperRef.current.slideNext();
     }
   };
@@ -77,13 +81,14 @@ function ProjectMediaSlider({
   return (
     <Swiper
       modules={[Autoplay, Pagination]}
-      autoplay={{ delay: 6000, disableOnInteraction: false }}
-      pagination={{ clickable: true }}
-      loop={true}
+      autoplay={hasMultipleSlides ? { delay: 6000, disableOnInteraction: false } : false}
+      pagination={hasMultipleSlides ? { clickable: true } : false}
+      loop={hasMultipleSlides}
+      allowTouchMove={hasMultipleSlides}
       onSwiper={(swiper) => {
         swiperRef.current = swiper;
         if (media[0].type === "video") {
-          swiper.autoplay.stop();
+          swiper.autoplay?.stop();
         }
       }}
       onSlideChange={handleSlideChange}
@@ -130,6 +135,24 @@ function ProjectMediaSlider({
 
 export default function WorkContent() {
   const projects = [
+    {
+      category: "Real Estate Platform & Multi-Portal ERP",
+      title: "BlueSky City Homes",
+      summary:
+        "A full-stack real estate management platform and multi-portal ERP unifying a public property showcase, Customer Portal, multi-tier Ambassador (Affiliate) Portal, and internal Admin ERP for inventory, installment sales, commissions, and KYC compliance.",
+      outcome: "",
+      bullets: [
+        "Four dedicated interfaces: Public real estate website, self-service Customer Portal, Ambassador (Affiliate) Portal, and Admin ERP console with granular RBAC permissions.",
+        "Concurrency-safe plot inventory and installment sales engine with payment proof verification, automatic balance tracking, and PDF-ready invoicing.",
+        "Multi-tier ambassador referral and Gen 1 / Gen 2 commission system with rank badges, Strategic Partner rates, and transaction-locked payout workflows.",
+        "Staged bulk Excel (.xlsx) imports/exports, KYC document verification viewer, and automated Resend email workflows with live template customization.",
+      ],
+      stack: ["Laravel 13", "MySQL", "Tailwind CSS", "Alpine.js"],
+      link: "https://blueskyng.com",
+      media: [
+        { type: "image", url: "/portfolio/blueskyng.com.webp" },
+      ],
+    },
     {
       category: "E-commerce Web Application",
       title: "Clautechzs",
@@ -205,7 +228,7 @@ export default function WorkContent() {
         "Granular administrative controls with role-based staff and teacher permissions.",
       ],
       stack: ["React", "Tailwind CSS", "Laravel", "MySQL"],
-      link: "",
+      link: "https://schoolpilot.online",
       media: [
         { type: "image", url: "/portfolio/schoolpilot2.png" },
       ],
